@@ -24,7 +24,6 @@ The focus is rich-text editing in web applications and native desktop or mobile 
 The feature inventory describes capabilities to investigate and adapt. Availability depends on version, configuration, plugins, and license. Profiles link to project documentation for verification. Native implementation ideas are recommendations, not claims that every project implements them.
 
 ## Editor comparison
-
 | Project | Starting point | Document representation | Best starting question |
 | --- | --- | --- | --- |
 | [TinyMCE](https://www.tiny.cloud/) | Ready-made HTML editor | HTML | Do we need a familiar toolbar and plugins? |
@@ -39,7 +38,6 @@ The feature inventory describes capabilities to investigate and adapt. Availabil
 | [Editor.js](https://editorjs.io/) | Block editor | Block JSON | Should each content block have its own tool? |
 | [Milkdown](https://milkdown.dev/) | Markdown-oriented framework | Markdown / ProseMirror | Is Markdown the interchange format? |
 | [Jodit](https://xdsoft.net/jodit/) | HTML editor | HTML | Do we need a conventional JavaScript editor? |
-
 | [Toast UI Editor](https://ui.toast.com/tui-editor) | Markdown and WYSIWYG modes | Markdown / HTML | Is switching between source and visual editing important? |
 | [SunEditor](https://github.com/JiHong88/suneditor) | Toolbar-based HTML editor | HTML | Do we need a configurable conventional toolbar? |
 | [Remirror](https://www.remirror.io/) | ProseMirror-based toolkit | ProseMirror document | Do we want extensions with React integration? |
@@ -47,7 +45,6 @@ The feature inventory describes capabilities to investigate and adapt. Availabil
 ## Feature inventory
 
 Use this inventory as a checklist when exploring demos. The examples are places to investigate each interaction. They are not a guarantee of availability in a particular edition.
-
 | Feature area | Interactions to inspect | Example starting points |
 | --- | --- | --- |
 | Text formatting | Bold, italic, underline, strike, inline code, clear formatting | TinyMCE, CKEditor 5, Quill |
@@ -69,7 +66,6 @@ Use this inventory as a checklist when exploring demos. The examples are places 
 ## Documented feature examples
 
 These examples link to specific documentation. They establish that a feature is documented, not that it is enabled by default or independently tested. Follow the links for version and edition details.
-
 | Project | Documented feature | Native design takeaway |
 | --- | --- | --- |
 | [CKEditor 5](https://ckeditor.com/docs/ckeditor5/latest/features/feature-digest.html) | Feature catalog covering tables, review, pagination and more | Group optional capabilities by workflow and expose contextual controls |
@@ -84,7 +80,6 @@ These examples link to specific documentation. They establish that a feature is 
 ### Feature coverage worksheet
 
 Use this worksheet for a hands-on comparison. Mark each cell with **built-in**, **extension**, **service**, **custom**, **unsupported**, or **untested**. Record the exact version and evidence alongside the result.
-
 | Capability | Evidence to collect | Native acceptance test |
 | --- | --- | --- |
 | Mixed formatting | Selection toolbar state and output | Select bold and plain text together, toggle bold, then undo |
@@ -158,7 +153,6 @@ Use this worksheet for a hands-on comparison. Mark each cell with **built-in**, 
 ## Specialized editors
 
 These adjacent tools offer interaction patterns for particular native editor modes.
-
 | Tool | Domain | Pattern to study |
 | --- | --- | --- |
 | [GrapesJS](https://grapesjs.com/docs/) | Visual page building | Component selection, layers, property panels |
@@ -172,7 +166,6 @@ These adjacent tools offer interaction patterns for particular native editor mod
 Here **native** means an editor embedded in a desktop or mobile application without requiring a browser-based editing surface. Some options use OS controls, while others use cross-platform toolkits that draw their own UI. A rich-text control supplies text editing primitives and may need toolbars, document commands, import/export, and review features built around it.
 
 ### Platform controls and toolkits
-
 | Language | Platform / toolkit | Starting point | Model and features to study | Build or verify |
 | --- | --- | --- | --- | --- |
 | Swift / Objective-C | macOS, iOS | [TextKit](https://developer.apple.com/documentation/uikit/textkit), [NSTextView](https://developer.apple.com/documentation/appkit/nstextview), [UITextView](https://developer.apple.com/documentation/uikit/uitextview) | Attributed strings, text layout, selection, attachments | Add formatting commands and document persistence; check TextKit version behavior |
@@ -187,7 +180,6 @@ Here **native** means an editor embedded in a desktop or mobile application with
 | Python | GTK via GObject Introspection | [GtkTextView](https://docs.gtk.org/gtk4/class.TextView.html) | GTK buffers and tags exposed through bindings | Verify binding availability and packaging |
 
 ### Cross-platform frameworks and language bindings
-
 | Language | Solution | Approach | Features to study and limitations |
 | --- | --- | --- | --- |
 | Dart | [AppFlowy Editor](https://github.com/AppFlowy-IO/appflowy-editor) | Flutter rich-text framework | Custom blocks, selection and editing UI; assess Flutter rendering and platform support |
@@ -199,7 +191,6 @@ Here **native** means an editor embedded in a desktop or mobile application with
 Bindings expose toolkit capabilities and do not automatically supply a full word processor. For languages without a mature standalone rich-text component, evaluate a toolkit binding or implement a document view over the platform text APIs.
 
 ### Choosing a native starting point
-
 | Requirement | Starting point | Prototype to validate |
 | --- | --- | --- |
 | Apple platform integration | TextKit and text views | Format a selection, insert an attachment, undo and reopen |
@@ -253,7 +244,6 @@ These are proposed behaviors for a native implementation. Adapt them to platform
 ## Native editor feature roadmap
 
 Priorities below assume a general-purpose rich-text editor. Adjust them for the target audience and document format.
-
 | Priority | Feature | Acceptance criterion |
 | --- | --- | --- |
 | P0 | Selection and caret | Mouse and keyboard selection remain stable through edits |
@@ -272,7 +262,6 @@ Priorities below assume a general-purpose rich-text editor. Adjust them for the 
 | P2 | Pagination | Page boundaries and print output follow documented layout rules |
 
 ## Implementation considerations
-
 | Decision | Questions to resolve |
 | --- | --- |
 | Document model | Is the source of truth attributed text, a tree of nodes, or another structure? |
@@ -307,7 +296,6 @@ The following illustrative JSON represents a small document. It is a design exam
 A richer model can add nested lists, table cells and media references. Keep selection and transient UI state separate from persisted content. Decide how unknown node types are preserved or reported during migration.
 
 ### Format and portability
-
 | Format | Useful for | Important limitation |
 | --- | --- | --- |
 | HTML | Web publishing and rich clipboard interchange | Styles and supported elements vary across renderers |
@@ -327,7 +315,6 @@ A richer model can add nested lists, table cells and media references. Keep sele
 6. Record the feature source, licensing requirements, and implementation effort for each candidate.
 
 ### Regression cases
-
 | Case | Expected result |
 | --- | --- |
 | Toggle bold over mixed text | Defined behavior is applied consistently and undo restores the original |

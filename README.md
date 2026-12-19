@@ -9,6 +9,7 @@ A feature-oriented catalog of major web editors and editing frameworks. Use it t
 - [Feature inventory](#feature-inventory)
 - [Editor profiles](#editor-profiles)
 - [Specialized editors](#specialized-editors)
+- [Native solutions by language](#native-solutions-by-language)
 - [Native editor feature roadmap](#native-editor-feature-roadmap)
 - [Implementation considerations](#implementation-considerations)
 - [Evaluation protocol](#evaluation-protocol)
@@ -128,6 +129,47 @@ These adjacent tools offer interaction patterns for particular native editor mod
 | [WordPress block editor](https://wordpress.org/documentation/article/wordpress-block-editor/) | CMS authoring | Block inserter, list view, contextual toolbar |
 | [MathLive](https://mathlive.io/) | Math input | Structured equation entry and virtual keyboard |
 | [Typora](https://typora.io/) | Markdown writing | Inline rendering and source-aware typing |
+
+## Native solutions by language
+
+Here **native** means an editor embedded in a desktop or mobile application without requiring a browser-based editing surface. Some options use OS controls, while others use cross-platform toolkits that draw their own UI. A rich-text control supplies text editing primitives and may need toolbars, document commands, import/export, and review features built around it.
+
+### Platform controls and toolkits
+
+| Language | Platform / toolkit | Starting point | Model and features to study | Build or verify |
+| --- | --- | --- | --- | --- |
+| Swift / Objective-C | macOS, iOS | [TextKit](https://developer.apple.com/documentation/uikit/textkit), [NSTextView](https://developer.apple.com/documentation/appkit/nstextview), [UITextView](https://developer.apple.com/documentation/uikit/uitextview) | Attributed strings, text layout, selection, attachments | Add formatting commands and document persistence; check TextKit version behavior |
+| C# / VB.NET | Windows, WPF | [RichTextBox](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/richtextbox) | FlowDocument, paragraphs, runs, tables | Create toolbars and test serialization for required formats |
+| C# / C++ | Windows, WinUI | [RichEditBox](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richeditbox) | Rich text editing and document commands | Check supported formats and Windows App SDK requirements |
+| C++ | Qt desktop | [QTextEdit](https://doc.qt.io/qt-6/qtextedit.html), [QTextDocument](https://doc.qt.io/qt-6/qtextdocument.html) | Text blocks, formats, tables, HTML and Markdown conversion | Test the supported markup subset and build command UI |
+| Python | Qt desktop | [PySide6 QTextEdit](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QTextEdit.html), [QTextDocument](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QTextDocument.html) | Qt document model, selection, clipboard and formatting | Account for Qt distribution and licensing |
+| Java | Swing | [JTextPane](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JTextPane.html), [StyledDocument](https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/text/StyledDocument.html) | Styled runs, paragraph attributes, document listeners | Add editor commands and choose a persistence format |
+| Java / Kotlin | JavaFX desktop | [HTMLEditor](https://openjfx.io/javadoc/21/javafx.web/javafx/scene/web/HTMLEditor.html) | HTML editing with a built-in toolbar | Uses a web engine internally, so evaluate it separately if a browser engine is excluded |
+| Kotlin / Java | Android | [EditText](https://developer.android.com/reference/android/widget/EditText), [Spannable](https://developer.android.com/reference/android/text/Spannable) | Span-based formatting, selection, input methods | Build rich-text commands and define a portable document model |
+| C / C++ | GTK desktop | [GtkTextView](https://docs.gtk.org/gtk4/class.TextView.html), [GtkTextBuffer](https://docs.gtk.org/gtk4/class.TextBuffer.html) | Text tags, marks, buffers and embedded content | Add formatting controls and serialization |
+| Python | GTK via GObject Introspection | [GtkTextView](https://docs.gtk.org/gtk4/class.TextView.html) | GTK buffers and tags exposed through bindings | Verify binding availability and packaging |
+
+### Cross-platform frameworks and language bindings
+
+| Language | Solution | Approach | Features to study and limitations |
+| --- | --- | --- | --- |
+| Dart | [AppFlowy Editor](https://github.com/AppFlowy-IO/appflowy-editor) | Flutter rich-text framework | Custom blocks, selection and editing UI; assess Flutter rendering and platform support |
+| Dart | [Super Editor](https://supereditor.dev/) | Flutter document editor toolkit | Document nodes, selection and commands; assess extension and platform needs |
+| Rust | [gtk4-rs](https://gtk-rs.org/gtk4-rs/stable/latest/docs/gtk4/) | GTK bindings | Use TextView and TextBuffer for tagged text; add rich editing commands |
+| Go | [gotk3](https://github.com/gotk3/gotk3) | GTK 3 bindings | Explore TextView and TextBuffer; verify binding coverage and GTK deployment |
+| JavaScript / TypeScript | [Electron](https://www.electronjs.org/) with [Tiptap](https://tiptap.dev/) | Desktop shell with web editing surface | Reuse web commands and extensions; this uses a browser engine and is outside the strict native surface scope |
+
+Bindings expose toolkit capabilities and do not automatically supply a full word processor. For languages without a mature standalone rich-text component, evaluate a toolkit binding or implement a document view over the platform text APIs.
+
+### Choosing a native starting point
+
+| Requirement | Starting point | Prototype to validate |
+| --- | --- | --- |
+| Apple platform integration | TextKit and text views | Format a selection, insert an attachment, undo and reopen |
+| Windows desktop | WPF RichTextBox or WinUI RichEditBox | Apply paragraph styles and export the required format |
+| Shared desktop UI | Qt QTextEdit or GTK TextView | Test platform input methods, clipboard and packaging |
+| Mobile block editing | Flutter editor toolkit or platform text controls | Test selection across blocks, keyboard behavior and accessibility |
+| Custom document semantics | Platform text primitives with an application-owned model | Map selection through edits and round-trip a nested document |
 
 ## Native editor feature roadmap
 

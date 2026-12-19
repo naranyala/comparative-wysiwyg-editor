@@ -47,7 +47,6 @@ Libraries for embedding editing in your own application. The integration column 
 | [ProseMirror](https://prosemirror.net/) | Modular JavaScript toolkit | Schema-based document | Custom schemas and editing behavior | Lower-level APIs require more assembly |
 | [Editor.js](https://editorjs.io/) | JavaScript, block tools | Block JSON | Block-based article editors | Inline formatting and block tools differ from traditional editors |
 
-
 | [SunEditor](https://github.com/JiHong88/suneditor) | JavaScript | HTML | Compact toolbar-based editing | Review plugin and framework integration needs |
 | [Summernote](https://summernote.org/) | JavaScript / jQuery | HTML | Simple embedded editing | Existing jQuery dependency |
 | [Trumbowyg](https://alex-d.github.io/Trumbowyg/) | JavaScript / jQuery | HTML | Lightweight toolbar editing | Smaller core; evaluate plugins |
@@ -68,7 +67,6 @@ Libraries for embedding editing in your own application. The integration column 
 | [Gutenberg](https://github.com/WordPress/gutenberg) | Open-source block editor project | Developing custom WordPress blocks | Requires familiarity with the block APIs |
 | [Wix Studio](https://www.wix.com/studio) | Hosted visual site builder | Agency and responsive site workflows | Platform-specific publishing workflow |
 | [Framer](https://www.framer.com/) | Hosted visual site builder | Design-led sites and interactions | Evaluate CMS and deployment needs |
-
 | [Builder.io](https://www.builder.io/) | Visual CMS | Visual content composition | Evaluate SDK and hosting model |
 | [Craft.js](https://craft.js.org/) | React framework | Custom drag-and-drop editors | Supply your own components and UI |
 | [Puck](https://puckeditor.com/) | React visual editor | Editing pages with registered components | Define component schemas |
@@ -85,7 +83,6 @@ Libraries for embedding editing in your own application. The integration column 
 | [LibreOffice Writer](https://www.libreoffice.org/discover/writer/) | Windows, macOS, Linux | ODT, DOCX, PDF export | Open-source offline word processing |
 | [ONLYOFFICE Docs](https://www.onlyoffice.com/office-suite.aspx) | Web, desktop, mobile | DOCX, PDF and other office formats | Office editing and collaboration |
 | [Apple Pages](https://www.apple.com/pages/) | macOS, iOS, web | Pages, DOCX/PDF export | Apple ecosystem documents |
-
 | [Apache OpenOffice Writer](https://www.openoffice.org/product/writer.html) | Windows, macOS, Linux | ODT, DOC, PDF export | Offline office writing |
 | [Zoho Writer](https://www.zoho.com/writer/) | Web, mobile | Cloud documents, DOCX/PDF | Collaborative documents |
 | [Collabora Online](https://www.collaboraonline.com/) | Web | ODF and office formats | Self-hosted office integration |
